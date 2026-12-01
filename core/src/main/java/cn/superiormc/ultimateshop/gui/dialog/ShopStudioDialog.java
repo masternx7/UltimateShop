@@ -16,7 +16,9 @@ import cn.superiormc.ultimateshop.objects.buttons.AbstractButton;
 import cn.superiormc.ultimateshop.objects.buttons.ObjectCopyItem;
 import cn.superiormc.ultimateshop.objects.buttons.ObjectItem;
 import cn.superiormc.ultimateshop.objects.caches.ObjectUseTimesCache;
+import cn.superiormc.ultimateshop.objects.items.AbstractSingleThing;
 import cn.superiormc.ultimateshop.objects.items.ItemStorage;
+import cn.superiormc.ultimateshop.objects.items.ThingType;
 import cn.superiormc.ultimateshop.objects.items.prices.ObjectPrices;
 import cn.superiormc.ultimateshop.objects.items.prices.ObjectSinglePrice;
 import cn.superiormc.ultimateshop.objects.menus.MenuSender;
@@ -34,6 +36,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -41,6 +45,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
@@ -179,8 +184,8 @@ public final class ShopStudioDialog implements Listener {
         values.put("us_name", label(productName(player, item, stack), 38));
         values.put("us_amount", Integer.toString(amount));
         values.put("us_max_amount", Integer.toString(max));
-        values.put("us_buy_price", offers.buy() ? price(player, item, true, amount) : "");
-        values.put("us_sell_price", offers.sell() ? price(player, item, false, amount) : "");
+        putPrice(values, "buy", offers.buy() ? price(player, item, true, amount) : TradeQuote.EMPTY);
+        putPrice(values, "sell", offers.sell() ? price(player, item, false, amount) : TradeQuote.EMPTY);
         values.put("us_can_buy", Boolean.toString(offers.buy()));
         values.put("us_can_sell", Boolean.toString(offers.sell()));
         values.put("us_can_sell_all", Boolean.toString(offers.sellAll()));
@@ -392,20 +397,51 @@ public final class ShopStudioDialog implements Listener {
         return new Offers(buy, directSell || modifier, directSell && item.isEnableSellAll());
     }
 
-    private String price(Player player, ObjectItem item, boolean buy, int amount) {
+    private void putPrice(Map<String, String> values, String side, TradeQuote quote) {
+        values.put("us_" + side + "_price", dialogs.escape(quote.price()));
+        values.put("us_" + side + "_price_display", dialogs.escape(quote.display()));
+        values.put("us_" + side + "_points", dialogs.escape(quote.points()));
+        values.put("us_" + side + "_has_vault", Boolean.toString(quote.hasVault()));
+        values.put("us_" + side + "_has_points", Boolean.toString(!quote.points().isEmpty()));
+    }
+
+    private TradeQuote price(Player player, ObjectItem item, boolean buy, int amount) {
         ObjectUseTimesCache cache = ShopHelper.getPlayerUseTimesCache(item, player);
-        if (cache == null) return "-";
+        if (cache == null) return TradeQuote.UNAVAILABLE;
         cache.refreshTimes();
         ObjectPrices prices = buy ? item.getBuyPrice() : item.getDisplaySellPrice();
         var parts = buy ? prices.take(ItemStorage.of(player.getInventory()), player, cache.getBuyUseTimes(), amount, true).getResultMap()
                 : prices.give(player, cache.getSellUseTimes(), amount).getResultMapForSellMultiplierDisplay(player);
-        if (parts.isEmpty()) return "-";
-        String text = parts.entrySet().stream().map(entry -> {
+        if (parts.isEmpty()) return TradeQuote.UNAVAILABLE;
+
+        var numeric = new StringJoiner(" / ");
+        var display = new StringJoiner(" / ");
+        BigDecimal points = null;
+        boolean vault = false;
+        for (var entry : parts.entrySet()) {
+            String economy = economyPlugin(entry.getKey());
+            vault |= "Vault".equals(economy);
+            boolean playerPoints = "PlayerPoints".equals(economy);
+            BigDecimal value = entry.getValue();
+            if (playerPoints) {
+                // PlayerPoints takes and gives whole points through UltimateShop's economy hook.
+                value = value.setScale(0, RoundingMode.DOWN);
+                points = points == null ? value : points.add(value);
+            }
             String status = entry.getKey() instanceof ObjectSinglePrice price
                     ? cleanStatus(price.getDisplayStatus(player, amount, entry.getValue())) : "";
-            return MathUtil.toDisplayString(entry.getValue()) + (status.isEmpty() ? "" : " " + status);
-        }).collect(Collectors.joining(" / "));
-        return dialogs.escape(text);
+            String number = MathUtil.toDisplayString(value);
+            String statusSuffix = status.isEmpty() ? "" : " " + status;
+            numeric.add(number + statusSuffix);
+            display.add(number + (playerPoints ? " Points" : "") + statusSuffix);
+        }
+        return new TradeQuote(numeric.toString(), display.toString(),
+                points == null ? "" : MathUtil.toDisplayString(points), vault);
+    }
+
+    private static String economyPlugin(AbstractSingleThing price) {
+        ConfigurationSection config = price.getSingleSection();
+        return price.type == ThingType.HOOK_ECONOMY && config != null ? config.getString("economy-plugin", "") : "";
     }
 
     private static String cleanStatus(String status) {
@@ -535,6 +571,11 @@ public final class ShopStudioDialog implements Listener {
 
     private record Offers(boolean buy, boolean sell, boolean sellAll) {
         private static final Offers NONE = new Offers(false, false, false);
+    }
+
+    private record TradeQuote(String price, String display, String points, boolean hasVault) {
+        private static final TradeQuote EMPTY = new TradeQuote("", "", "", false);
+        private static final TradeQuote UNAVAILABLE = new TradeQuote("-", "-", "", false);
     }
 
     private record Catalog(List<Product> products, ObjectShop first, int firstIndexOfOpenedShop) {
