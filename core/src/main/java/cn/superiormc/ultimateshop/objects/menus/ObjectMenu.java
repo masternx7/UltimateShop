@@ -131,7 +131,7 @@ public class ObjectMenu {
             }
         }
         applyMenuOverrides();
-        if (menuConfigs != null && supportsGraphicalRenderer("arcmenu")) {
+        if (menuConfigs != null && !isInventoryOnly() && type != MenuType.More) {
             ConfigManager.configManager.applyMenuUI(menuConfigs, supportsGraphicalRenderer("ore"));
         }
         if (menuConfigs == null) {
@@ -381,7 +381,7 @@ public class ObjectMenu {
 
     private Map<Integer, AbstractButton> getNavigationButtons(MenuSender sender, boolean includeCommonMenus) {
         Map<Integer, AbstractButton> result = getMenu(sender);
-        String presentation = "arcmenu".equals(sender.getPresentation()) ? "arcmenu" : "dialog";
+        String presentation = "dialog";
         result.entrySet().removeIf(entry -> {
             AbstractButton button = entry.getValue();
             return !(includeCommonMenus ? button.hasMenuNavigationAction() : button.hasShopMenuAction())
@@ -442,7 +442,7 @@ public class ObjectMenu {
     }
 
     public boolean supportsGraphicalRenderer(String renderer) {
-        return !isInventoryOnly() && ("arcmenu".equals(renderer) || "ore".equals(renderer));
+        return !isInventoryOnly() && "ore".equals(renderer);
     }
 
     public String getDialogLayout() {

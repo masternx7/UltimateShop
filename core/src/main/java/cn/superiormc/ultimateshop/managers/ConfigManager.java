@@ -2,7 +2,6 @@ package cn.superiormc.ultimateshop.managers;
 
 import cn.superiormc.mythicchanger.MythicChanger;
 import cn.superiormc.ultimateshop.UltimateShop;
-import cn.superiormc.ultimateshop.gui.arc.ArcMenuGUI;
 import cn.superiormc.ultimateshop.objects.ObjectSellStick;
 import cn.superiormc.ultimateshop.objects.ObjectSharedUseTimes;
 import cn.superiormc.ultimateshop.objects.ObjectShop;
@@ -521,30 +520,11 @@ public class ConfigManager extends AbstractManager {
     }
 
     public String getClickAction(ClickType type, AbstractButton button, Player player) {
-        if (type == ClickType.RIGHT) {
-            String arcMenuAction = getArcMenuRightClickAction(button, player);
-            if (arcMenuAction != null) {
-                return arcMenuAction;
-            }
-        }
         String bedrockAction = getBedrockClickAction(button, player);
         if (bedrockAction != null) {
             return type == ClickType.LEFT ? bedrockAction : "none";
         }
         return findClickAction(type, getClickEventSection(button));
-    }
-
-    public String getArcMenuRightClickAction(AbstractButton button, Player player) {
-        if (player == null || !(button instanceof ObjectItem || button instanceof ObjectCopyItem)
-            || MenuStatusManager.menuStatusManager == null) {
-            return null;
-        }
-        var gui = MenuStatusManager.menuStatusManager.getOpeningGUI(player);
-        if (!(gui instanceof ArcMenuGUI) || gui.getMenu() == null) {
-            return null;
-        }
-        return gui.getMenu().getString("ui.renderers.arcmenu.right-click-action",
-            getString("menu.ui.renderers.arcmenu.right-click-action", "select-amount"));
     }
 
     private String findClickAction(ClickType type, ConfigurationSection section) {
@@ -774,15 +754,14 @@ public class ConfigManager extends AbstractManager {
             return "";
         }
         String mode = config.getString("menu.force-ui.type", "inventory").trim().toLowerCase(Locale.ROOT);
-        return List.of("inventory", "arcmenu", "dialog", "ore", "item-action-list", "form").contains(mode) ? mode : "";
+        return List.of("inventory", "dialog", "ore", "item-action-list", "form").contains(mode) ? mode : "";
     }
 
     public String getMenuContent(ConfigurationSection menu, String renderer) {
         if (menu == null) {
             return "";
         }
-        String key = renderer.equals("form") ? "bedrock.content"
-            : renderer.equals("arcmenu") ? "arcmenu.content" : "dialog.content";
+        String key = renderer.equals("form") ? "bedrock.content" : "dialog.content";
         return menu.getString(key, menu.getString("content", ""));
     }
 
@@ -798,10 +777,6 @@ public class ConfigManager extends AbstractManager {
             return config.getBoolean("menu.bedrock.enabled", true)
                 && (menu == null || menu.getBoolean("bedrock.enabled", true))
                 ? "form" : "inventory";
-        }
-        if (config.getBoolean("menu.arcmenu.enabled", false)
-            && menu != null && menu.getBoolean("arcmenu.enabled", false)) {
-            return "arcmenu";
         }
         if (config.getBoolean("menu.dialog.enabled", false)
             && (menu == null || menu.getBoolean("dialog.enabled", true))) {

@@ -210,7 +210,7 @@ public class ObjectSinglePrice extends AbstractSingleThing {
         tempVal2 = CommonUtil.parseLang(player, tempVal2);
         if (!alwaysStatic && !tempVal2.contains("{status}") && !isStatic && baseAmount != null && !UltimateShop.freeVersion &&
                 ConfigManager.configManager.getBoolean("placeholder.auto-settings.add-status-in-dynamic-price-placeholder.enabled")) {
-            tempVal2 = tempVal2 + " " + StaticPlaceholder.getCompareValue(player, baseAmount.multiply(new BigDecimal(multi)), amount);
+            tempVal2 = tempVal2 + " " + compareStatus(player, multi, amount);
         }
         if (tempVal2.contains("{amount}") && ConfigManager.configManager.getBoolean("placeholder.auto-settings.change-amount-in-all-price-placeholder.enabled")) {
             tempVal2 = tempVal2.replace("{amount}", ConfigManager.configManager.getStringWithLang(player, "placeholder.auto-settings.change-amount-in-all-price-placeholder.replace-value", "{amount}"));
@@ -225,7 +225,21 @@ public class ObjectSinglePrice extends AbstractSingleThing {
                         "display",
                         itemName,
                         "status",
-                        alwaysStatic || baseAmount == null ? "" : StaticPlaceholder.getCompareValue(player, baseAmount.multiply(new BigDecimal(multi)), amount));
+                        alwaysStatic ? "" : compareStatus(player, multi, amount));
+    }
+
+    public String getDisplayStatus(Player player, int multi, BigDecimal amount) {
+        if (empty || singleSection == null || baseAmount == null) return "";
+        String placeholder = CommonUtil.parseLang(player, singleSection.getString("placeholder",
+                ConfigManager.configManager.getStringWithLang(player, "placeholder.price.unknown")));
+        boolean autoStatus = !isStatic && !UltimateShop.freeVersion
+                && ConfigManager.configManager.getBoolean("placeholder.auto-settings.add-status-in-dynamic-price-placeholder.enabled");
+        return placeholder.contains("{status}") || autoStatus ? compareStatus(player, multi, amount) : "";
+    }
+
+    private String compareStatus(Player player, int multi, BigDecimal amount) {
+        return baseAmount == null ? ""
+                : StaticPlaceholder.getCompareValue(player, baseAmount.multiply(BigDecimal.valueOf(multi)), amount);
     }
 
     private String resolveDisplayPlaceholder(Player player) {

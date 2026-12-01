@@ -213,17 +213,3 @@ renderers:
     templates:
       product: {}
       button: {}
-  arcmenu:
-    right-click-action: select-amount
-    screen-scale: 1.5
-    update-interval: 20
-    animation:
-      enabled: true
-      duration: 8
-    more-menu:
-      columns: 1
-    tooltip:
-      enabled: true
-      width: 260
-      font-size: 1.1
-      padding: 8

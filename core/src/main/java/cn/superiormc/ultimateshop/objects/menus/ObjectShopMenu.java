@@ -300,7 +300,7 @@ public final class ObjectShopMenu extends ObjectMenu {
         }
 
         Set<AbstractButton> listed = new HashSet<>(slots.values());
-        if ("arcmenu".equals(presentation) || "ore".equals(presentation)) {
+        if ("ore".equals(presentation)) {
             for (AbstractButton button : getPageProducts(effectiveSender)) {
                 if (button instanceof ObjectItem item && canPlaceUiProduct(item)) {
                     listed.add(item);

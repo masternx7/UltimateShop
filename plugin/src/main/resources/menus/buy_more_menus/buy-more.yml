@@ -1,109 +1,97 @@
-title: '{lang:buy-more-title}'
-size: 54
-
-dialog:
-  enabled: false
+title: '<white>%img_offset_-8%%img_quantity_selector%'
 
 layout:
+  - '0000000=0'
   - '000000000'
-  - '0abcdefg0'
-  - '000000000'
-  - '065401230'
-  - '000D0E000'
-  - 'A0000000C'
+  - '044000110'
+  - '0550B0220'
+  - '066000330'
+  - '0EE000DD0'
 
 amount-items:
   1:
     display-item:
-      material: GREEN_WOOL
-      name: '&a+1'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#64ba3f+1'
       lore:
-        - '{lang:buy-more-add-1}'
+        - '&#e1e1e2Click to add 1 more.'
     add-amount: 1
   2:
     display-item:
-      material: GREEN_WOOL
-      amount: 10
-      name: '&a+10'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#64ba3f+10'
       lore:
-        - '{lang:buy-more-add-10}'
+        - '&#e1e1e2Click to add 10 more.'
     add-amount: 10
   3:
     display-item:
-      material: GREEN_WOOL
-      amount: 32
-      name: '&a+32'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#64ba3f+32'
       lore:
-        - '{lang:buy-more-add-32}'
+        - '&#e1e1e2Click to add 32 more.'
     add-amount: 32
   4:
     display-item:
-      material: RED_WOOL
-      name: '&c-1'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#e45838-1'
       lore:
-        - '{lang:buy-more-reduce-1}'
+        - '&#e1e1e2Click to remove 1 more.'
     add-amount: -1
   5:
     display-item:
-      material: RED_WOOL
-      amount: 10
-      name: '&c-10'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#e45838-10'
       lore:
-        - '{lang:buy-more-reduce-10}'
+        - '&#e1e1e2Click to remove 10 more.'
     add-amount: -10
   6:
     display-item:
-      material: RED_WOOL
-      amount: 32
-      name: '&c-32'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&#e45838-32'
       lore:
-        - '{lang:buy-more-reduce-32}'
+        - '&#e1e1e2Click to remove 32 more.'
     add-amount: -32
+    # Support replace add-amount option to set-amount.
+    # set-amount: 32
 
-display-items:
-  - a
-  - b
-  - c
-  - d
-  - e
-  - f
-  - g
+display-item: B
 
 confirm-items:
   D:
     display-item:
       material: PAPER
-      name: '{lang:buy-more-buy-button} x{amount}'
+      custom-model-data: 5500
+      name: '&#64ba3f&lCLICK TO BUY &#e1e1e2x{amount}'
       lore:
-        - '{lang:buy-more-buy-button-lore-1}'
-        - '{lang:buy-more-buy-button-lore-2}'
+        - '&#e1e1e2Click to confirm and purchase'
+        - '&#e1e1e2the quantity you have selected.'
+    # You can remove click-action option, then confirm button can do all things, like buy, sell, sell all.
+    # If this option exists, then this confirm button can only do the thing.
     click-action: buy
   E:
     display-item:
       material: PAPER
-      name: '{lang:buy-more-sell-button} x{amount}'
+      custom-model-data: 5500
+      name: '&#e45838&lCLICK TO SELL &#e1e1e2x{amount}'
       lore:
-        - '{lang:buy-more-sell-button-lore-1}'
-        - '{lang:buy-more-sell-button-lore-2}'
+        - '&#e1e1e2Click to confirm and sell'
+        - '&#e1e1e2the quantity you have selected.'
     click-action: sell
 
 buttons:
-  0:
+  =:
     display-item:
-      material: BLACK_STAINED_GLASS_PANE
-      name: ' '
-  A:
-    display-item:
-      material: ARROW
-      name: '{lang:back-button}'
+      material: PAPER
+      custom-model-data: 5500
+      name: '&7Back'
     actions:
       1:
-        type: back
+        type: shop_menu
         shop: '{shop}'
-  C:
-    display-item:
-      material: BARRIER
-      name: '{lang:close-button}'
-    actions:
-      1:
-        type: close
+#5cf2b390965fa82d0a9f13272f3d5d91

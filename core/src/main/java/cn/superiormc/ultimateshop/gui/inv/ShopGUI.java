@@ -2,9 +2,9 @@ package cn.superiormc.ultimateshop.gui.inv;
 
 import cn.superiormc.ultimateshop.UltimateShop;
 import cn.superiormc.ultimateshop.gui.InvGUI;
-import cn.superiormc.ultimateshop.gui.arc.ArcMenuBridge;
 import cn.superiormc.ultimateshop.gui.dialog.DialogOreGUI;
 import cn.superiormc.ultimateshop.gui.dialog.DialogShopGUI;
+import cn.superiormc.ultimateshop.gui.dialog.ShopStudioDialog;
 import cn.superiormc.ultimateshop.gui.form.FormShopGUI;
 import cn.superiormc.ultimateshop.managers.CacheManager;
 import cn.superiormc.ultimateshop.managers.ConfigManager;
@@ -20,6 +20,7 @@ import cn.superiormc.ultimateshop.objects.menus.ObjectMenu;
 import cn.superiormc.ultimateshop.objects.menus.ObjectShopMenu;
 import cn.superiormc.ultimateshop.utils.CommonUtil;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
@@ -192,7 +193,9 @@ public class ShopGUI extends InvGUI {
             formShopGUI.openGUI(reopen);
             return;
         }
-        if (ArcMenuBridge.arcMenuBridge.open(player, shopMenu, shop, bypass, reopen)) {
+        if (Bukkit.getPluginManager().isPluginEnabled("DialogEngine")
+                && !CommonUtil.isBedrockPlayer(player)
+                && ShopStudioDialog.open(player, shop, shopMenu, bypass, reopen)) {
             return;
         }
         if (shopMenu.isUseDialog(player)) {

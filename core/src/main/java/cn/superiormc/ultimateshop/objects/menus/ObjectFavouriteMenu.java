@@ -137,7 +137,7 @@ public class ObjectFavouriteMenu extends ObjectMenu {
 
     @Override
     public boolean supportsGraphicalRenderer(String renderer) {
-        return "arcmenu".equals(renderer);
+        return false;
     }
 
 }

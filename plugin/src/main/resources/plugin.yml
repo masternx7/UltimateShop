@@ -6,6 +6,7 @@ folia-supported: true
 authors:
   - PQguanfang
 softdepend:
+  - DialogEngine
   # Protection
   - WorldGuard
   - Towny
@@ -45,7 +46,6 @@ softdepend:
   - CMI
   - FancyHolograms
   # Others
-  - ArcMenu
   - NBTAPI
   - packetevents
   - floodgate

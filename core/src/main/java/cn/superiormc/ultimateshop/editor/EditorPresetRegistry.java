@@ -251,8 +251,6 @@ public class EditorPresetRegistry {
                 choice("bedrock.click-event", Material.STONE_BUTTON, clickActionIds()),
                 field("bedrock.info", Material.PAPER, EditorPresetFieldType.SECTION),
                 field("dialog.info", Material.PAPER, EditorPresetFieldType.SECTION),
-                field("arcmenu.enabled", Material.LEVER, EditorPresetFieldType.BOOLEAN),
-                field("arcmenu.content", Material.PAPER, EditorPresetFieldType.STRING),
                 field("ui", Material.PAINTING, EditorPresetFieldType.SECTION),
                 field("size", Material.CHEST, EditorPresetFieldType.INTEGER),
                 field("dynamic-layout", Material.REDSTONE, EditorPresetFieldType.BOOLEAN),
@@ -266,7 +264,7 @@ public class EditorPresetRegistry {
         ));
         if (scope == EditorScope.BUY_MORE_MENU || scope == EditorScope.ITEM_SELL_MENU) {
             fields.removeIf(field -> field.getKey().equals("ui") || field.getKey().equals("content")
-                    || field.getKey().startsWith("bedrock.") || field.getKey().startsWith("arcmenu.")
+                    || field.getKey().startsWith("bedrock.")
                     || field.getKey().startsWith("dialog.")
                     && !(scope == EditorScope.BUY_MORE_MENU && field.getKey().equals("dialog.enabled")));
         }
@@ -352,8 +350,7 @@ public class EditorPresetRegistry {
                 field("form", Material.MAP, EditorPresetFieldType.BOOLEAN),
                 field("dialog", Material.BOOK, EditorPresetFieldType.BOOLEAN),
                 field("item-action-list", Material.ITEM_FRAME, EditorPresetFieldType.BOOLEAN),
-                field("ore", Material.PAINTING, EditorPresetFieldType.BOOLEAN),
-                field("arcmenu", Material.SPYGLASS, EditorPresetFieldType.BOOLEAN)
+                field("ore", Material.PAINTING, EditorPresetFieldType.BOOLEAN)
         ));
         if (scope == EditorScope.SEARCH_MENU || scope == EditorScope.FAVOURITE_MENU) {
             fields.removeIf(field -> field.getKey().equals("ore"));
@@ -404,19 +401,7 @@ public class EditorPresetRegistry {
                 field("products", Material.CHEST, EditorPresetFieldType.SECTION),
                 field("theme", Material.PAINTING, EditorPresetFieldType.SECTION),
                 field("text", Material.WRITABLE_BOOK, EditorPresetFieldType.SECTION),
-                field("renderers.ore", Material.PAINTING, EditorPresetFieldType.SECTION),
-                EditorPresetField.choice("renderers.arcmenu.right-click-action", "ArcMenu Right-click Action",
-                        "Product right-click action. Default select-amount opens product details.",
-                        Material.STONE_BUTTON, clickActionIds()),
-                field("renderers.arcmenu.screen-scale", Material.SPYGLASS, EditorPresetFieldType.DOUBLE),
-                field("renderers.arcmenu.update-interval", Material.CLOCK, EditorPresetFieldType.INTEGER),
-                field("renderers.arcmenu.animation.enabled", Material.LEVER, EditorPresetFieldType.BOOLEAN),
-                field("renderers.arcmenu.animation.duration", Material.CLOCK, EditorPresetFieldType.INTEGER),
-                field("renderers.arcmenu.more-menu.columns", Material.BOOKSHELF, EditorPresetFieldType.INTEGER),
-                field("renderers.arcmenu.tooltip.enabled", Material.LEVER, EditorPresetFieldType.BOOLEAN),
-                field("renderers.arcmenu.tooltip.width", Material.PAPER, EditorPresetFieldType.INTEGER),
-                field("renderers.arcmenu.tooltip.font-size", Material.PAPER, EditorPresetFieldType.DOUBLE),
-                field("renderers.arcmenu.tooltip.padding", Material.PAPER, EditorPresetFieldType.DOUBLE)
+                field("renderers.ore", Material.PAINTING, EditorPresetFieldType.SECTION)
         ));
         EditorScope scope = menuScope(target);
         if (scope == EditorScope.SEARCH_MENU || scope == EditorScope.FAVOURITE_MENU) {
@@ -549,10 +534,10 @@ public class EditorPresetRegistry {
                         "Direct sell trade count (1-9999). Sub buttons inherit the target when unset.",
                         Material.EMERALD, EditorPresetFieldType.INTEGER),
                 EditorPresetField.choice("buy-more-menu.menu", "Buy More Menu File",
-                        "Quantity menu file; ArcMenu select-amount opens product details instead.", Material.CHEST,
+                        "Quantity menu file.", Material.CHEST,
                         EditorScope.BUY_MORE_MENU.listIds().toArray(new String[0])),
                 new EditorPresetField("buy-more-menu.max-amount", "Buy More Max Amount",
-                        "Maximum selectable quantity, including ArcMenu product details.", Material.SLIME_BALL, EditorPresetFieldType.INTEGER),
+                        "Maximum selectable quantity.", Material.SLIME_BALL, EditorPresetFieldType.INTEGER),
                 field("hide-message", Material.PAPER, EditorPresetFieldType.BOOLEAN),
                 new EditorPresetField("allow-favourite", "Allow Favourite",
                         "Allow this product to be added into favourite menus.", Material.NAME_TAG, EditorPresetFieldType.BOOLEAN),
@@ -645,7 +630,7 @@ public class EditorPresetRegistry {
         result.add(EditorPresetField.clickBinding("sell-all", "Sell All",
                 "Click types that trigger sell-all for this product.", Material.HOPPER));
         result.add(EditorPresetField.clickBinding("select-amount", "Select Amount",
-                "Opens quantity selection; ArcMenu opens product details. ArcMenu right-click has its own UI setting.", Material.CHEST));
+                "Opens quantity selection.", Material.CHEST));
 
         ConfigurationSection customActions = ConfigManager.configManager.getSection("menu.click-event-actions");
         if (customActions != null) {

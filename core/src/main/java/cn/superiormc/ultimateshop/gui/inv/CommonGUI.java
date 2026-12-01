@@ -2,7 +2,6 @@ package cn.superiormc.ultimateshop.gui.inv;
 
 import cn.superiormc.ultimateshop.UltimateShop;
 import cn.superiormc.ultimateshop.gui.InvGUI;
-import cn.superiormc.ultimateshop.gui.arc.ArcMenuBridge;
 import cn.superiormc.ultimateshop.gui.dialog.DialogCommonGUI;
 import cn.superiormc.ultimateshop.gui.dialog.DialogOreGUI;
 import cn.superiormc.ultimateshop.gui.form.FormCommonGUI;
@@ -106,9 +105,6 @@ public class CommonGUI extends InvGUI {
             return;
         }
 
-        if (ArcMenuBridge.arcMenuBridge.open(player, commonMenu, null, bypass, reopen)) {
-            return;
-        }
         if (commonMenu.isUseDialog(player)) {
             if ("ore".equalsIgnoreCase(commonMenu.getDialogLayout())) {
                 new DialogOreGUI(player, commonMenu, null, bypass).openGUI(reopen);

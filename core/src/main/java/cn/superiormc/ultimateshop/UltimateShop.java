@@ -1,7 +1,7 @@
 package cn.superiormc.ultimateshop;
 
 import cn.superiormc.ultimateshop.database.DatabaseExecutor;
-import cn.superiormc.ultimateshop.gui.arc.ArcMenuBridge;
+import cn.superiormc.ultimateshop.gui.dialog.ShopStudioDialog;
 import cn.superiormc.ultimateshop.managers.*;
 import cn.superiormc.ultimateshop.objects.caches.RandomPlaceholderResetTaskPool;
 import cn.superiormc.ultimateshop.objects.caches.ResetTaskPool;
@@ -21,7 +21,7 @@ public final class UltimateShop extends JavaPlugin {
 
     private Metrics metrics;
 
-    public static final boolean freeVersion = true;
+    public static final boolean freeVersion = false;
 
     public static SpecialMethodUtil methodUtil;
 
@@ -90,7 +90,6 @@ public final class UltimateShop extends JavaPlugin {
         new CacheManager();
         new CommandManager();
         new MenuStatusManager();
-        new ArcMenuBridge();
         if (!UltimateShop.freeVersion && !UltimateShop.isFolia) {
             new SellChestManager();
         }
@@ -108,6 +107,9 @@ public final class UltimateShop extends JavaPlugin {
         new LicenseManager();
         new DialogPackManager();
         AbstractManager.initializeManagers();
+        if (getServer().getPluginManager().isPluginEnabled("DialogEngine")) {
+            ShopStudioDialog.register(this);
+        }
         metrics = new Metrics(UltimateShop.instance, 20783);
         TextUtil.sendMessage(null, TextUtil.pluginPrefix() + " §fYour server version is: " + yearVersion + "." + majorVersion + "." + minorVersion + "!");
         TextUtil.sendMessage(null, TextUtil.pluginPrefix() + " §fPlugin is loaded. Author: PQguanfang.");

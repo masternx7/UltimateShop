@@ -11,13 +11,17 @@
 
     <artifactId>core</artifactId>
 
+    <properties>
+        <dialogEngineJar>${project.basedir}/../../dialog-engine/build/libs/dialog-engine-0.8.3.jar</dialogEngineJar>
+    </properties>
+
     <dependencies>
-        <!-- Public API only; supplied by the optional ArcMenu plugin at runtime. -->
         <dependency>
-            <groupId>com.fentai</groupId>
-            <artifactId>arcmenu-api</artifactId>
-            <version>3.4.3</version>
-            <scope>provided</scope>
+            <groupId>ai.resourcepack</groupId>
+            <artifactId>dialog-engine</artifactId>
+            <version>0.8.3</version>
+            <scope>system</scope>
+            <systemPath>${dialogEngineJar}</systemPath>
         </dependency>
         <dependency>
             <groupId>cn.superiormc.ultimateshop</groupId>
@@ -207,6 +211,12 @@
             <groupId>su.nightexpress.coinsengine</groupId>
             <artifactId>CoinsEngine</artifactId>
             <version>2.7.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>su.nightexpress.excellenteconomy</groupId>
+            <artifactId>ExcellentEconomy</artifactId>
+            <version>2.8.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

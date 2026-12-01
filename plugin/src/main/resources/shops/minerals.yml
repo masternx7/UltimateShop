@@ -1,383 +1,220 @@
 settings:
-  menu: 'example-shop-menu'
+  menu: 'shop_base'
   buy-more: true
-  shop-name: '{lang:minerals-shop-name}'
+  shop-name: '<white>%img_offset_-16%&f%img_offset_-106%<font:minecraft:page_text>1 / 1</font>%img_offset_-1%<white><font:minecraft:balance>%vault_eco_balance_commas%'
+
   hide-message: false
-  secret-shop-items: true
-  allow-favourite: true
 
 items:
-  diamond:
-    shared-use-times: minerals-diamond
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: DIAMOND
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '90'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '54'
-        placeholder: '{amount}$'
-        start-apply: 0
-  diamond_block:
-    shared-use-times: minerals-diamond
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: DIAMOND_BLOCK
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '810'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '486'
-        placeholder: '{amount}$'
-        start-apply: 0
-  gold_ingot:
-    shared-use-times: minerals-gold-ingot
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: GOLD_INGOT
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '18'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '11'
-        placeholder: '{amount}$'
-        start-apply: 0
-  gold_block:
-    shared-use-times: minerals-gold-ingot
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: GOLD_BLOCK
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '162'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '99'
-        placeholder: '{amount}$'
-        start-apply: 0
-  iron_ingot:
-    shared-use-times: minerals-iron-ingot
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: IRON_INGOT
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '9'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '5.4'
-        placeholder: '{amount}$'
-        start-apply: 0
-  iron_block:
-    shared-use-times: minerals-iron-ingot
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: IRON_BLOCK
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '81'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '48.6'
-        placeholder: '{amount}$'
-        start-apply: 0
-  lapis_lazuli:
-    shared-use-times: minerals-lapis-lazuli
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: LAPIS_LAZULI
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '4.5'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '2.7'
-        placeholder: '{amount}$'
-        start-apply: 0
-  lapis_block:
-    shared-use-times: minerals-lapis-lazuli
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: LAPIS_BLOCK
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '40.5'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '24.3'
-        placeholder: '{amount}$'
-        start-apply: 0
-  redstone:
-    shared-use-times: minerals-redstone
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: REDSTONE
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '3.2'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '1.9'
-        placeholder: '{amount}$'
-        start-apply: 0
-  redstone_block:
-    shared-use-times: minerals-redstone
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: REDSTONE_BLOCK
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '28.8'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '17.1'
-        placeholder: '{amount}$'
-        start-apply: 0
-  coal:
-    shared-use-times: minerals-coal
-    price-mode: CLASSIC_ALL
+  A:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
         material: COAL
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '2.4'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '1.4'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '0.3+({buy-times-server}-{sell-times-server})*0.000005'
+        max-amount: 0.3
+        min-amount: 0.1
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  coal_block:
-    shared-use-times: minerals-coal
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
+  B:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
-        material: COAL_BLOCK
+        material: DIAMOND
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '21.6'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '12.6'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '25+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 25
+        min-amount: 5
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  amethyst_shard:
-    shared-use-times: minerals-amethyst-shard
-    price-mode: CLASSIC_ALL
+  C:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
-        material: AMETHYST_SHARD
+        material: EMERALD
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '7.5'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '4.5'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '15+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 15
+        min-amount: 3
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  amethyst_block:
-    shared-use-times: minerals-amethyst-shard
-    buy-times-increment: 4
-    sell-times-increment: 4
-    price-mode: CLASSIC_ALL
+  D:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
-        material: AMETHYST_BLOCK
+        material: LAPIS_LAZULI
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '30'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '18'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '0.2+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.2
+        min-amount: 0.1
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  ancient_debris:
-    price-mode: CLASSIC_ALL
-    product-mode: CLASSIC_ALL
-    products:
-      1:
-        material: ANCIENT_DEBRIS
-        amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '480'
-        placeholder: '{amount}$'
-        start-apply: 0
-    sell-prices:
-      1:
-        shared-price: vault-sell
-        amount: '300'
-        placeholder: '{amount}$'
-        start-apply: 0
-  quartz:
-    price-mode: CLASSIC_ALL
+  E:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
         material: QUARTZ
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '5.4'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '3.2'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '0.2+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.2
+        min-amount: 0.1
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  copper_ingot:
-    shared-use-times: minerals-copper-ingot
-    price-mode: CLASSIC_ALL
+  F:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: RAW_IRON
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '1.5+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 1.5
+        min-amount: 0.5
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  G:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: IRON_INGOT
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '1.8+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 1.8
+        min-amount: 0.6
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  H:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: RAW_COPPER
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '0.6+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.6
+        min-amount: 0.2
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  I:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
         material: COPPER_INGOT
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '6.5'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '3.9'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '0.7+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.7
+        min-amount: 0.3
+        placeholder: '{amount} &f {status}'
         start-apply: 0
-  copper_block:
-    shared-use-times: minerals-copper-ingot
-    buy-times-increment: 9
-    sell-times-increment: 9
-    price-mode: CLASSIC_ALL
+  J:
+    price-mode: ALL
     product-mode: CLASSIC_ALL
     products:
       1:
-        material: COPPER_BLOCK
+        material: RAW_GOLD
         amount: 1
-    buy-prices:
-      1:
-        shared-price: vault
-        amount: '58.5'
-        placeholder: '{amount}$'
-        start-apply: 0
     sell-prices:
       1:
-        shared-price: vault-sell
-        amount: '35.1'
-        placeholder: '{amount}$'
+        economy-plugin: Vault
+        amount: '2.5+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 2.5
+        min-amount: 0.4
+        placeholder: '{amount} &f {status}'
         start-apply: 0
+  K:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: GOLD_INGOT
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '2.8+({buy-times-server}-{sell-times-server})*0.005'
+        max-amount: 2.8
+        min-amount: 0.7
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  L:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: REDSTONE
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '0.2+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.2
+        min-amount: 0.1
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  M:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: AMETHYST_SHARD
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '0.4+({buy-times-server}-{sell-times-server})*0.000006'
+        max-amount: 0.4
+        min-amount: 0.2
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+  N:
+    price-mode: ALL
+    product-mode: CLASSIC_ALL
+    products:
+      1:
+        material: NETHERITE_INGOT
+        amount: 1
+    sell-prices:
+      1:
+        economy-plugin: Vault
+        amount: '750+({buy-times-server}-{sell-times-server})*5'
+        max-amount: 750
+        min-amount: 200
+        placeholder: '{amount} &f {status}'
+        start-apply: 0
+
+#5cf2b390965fa82d0a9f13272f3d5d91

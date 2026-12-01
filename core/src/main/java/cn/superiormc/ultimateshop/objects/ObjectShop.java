@@ -187,9 +187,7 @@ public class ObjectShop {
     }
 
     public ObjectItem getProductNotHidden(Player player, ObjectItem item) {
-        String presentation = MenuSender.getOpeningPresentation(player);
-        return getProductNotHidden("arcmenu".equals(presentation)
-            ? MenuSender.of(player, presentation) : MenuSender.of(player), item);
+        return getProductNotHidden(MenuSender.of(player), item);
     }
 
     public ObjectItem getProductNotHidden(MenuSender menuSender, ObjectItem item) {

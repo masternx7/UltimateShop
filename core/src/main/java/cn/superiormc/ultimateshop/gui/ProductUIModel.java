@@ -32,7 +32,7 @@ public final class ProductUIModel {
     }
 
     private Object getGraphicSetting(ObjectItem item, String path, Object fallback) {
-        if (!presentation.equals("ore") && !presentation.equals("arcmenu")) {
+        if (!presentation.equals("ore")) {
             return fallback;
         }
         return ConfigManager.configManager.getProductUISetting(
@@ -185,10 +185,6 @@ public final class ProductUIModel {
             item.getDefaultBuyAmount(),
             item.getDefaultSellAmount(),
             presentation);
-    }
-
-    public List<String> getTooltip(ObjectItem item) {
-        return getTooltip(item, "arcmenu-hover");
     }
 
     public List<String> getTooltip(ObjectItem item, String presentation) {

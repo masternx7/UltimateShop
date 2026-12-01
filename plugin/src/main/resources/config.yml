@@ -183,7 +183,7 @@ give-item:
 menu:
   force-ui:
     enabled: false
-    # inventory, arcmenu, dialog, ore, item-action-list or form.
+    # inventory, dialog, ore, item-action-list or form.
     # Overrides menu-specific enable switches; unavailable presentations use Inventory.
     type: inventory
     # File name under ui/; empty keeps the menu's selected style.
@@ -281,8 +281,6 @@ menu:
         sell-all: '{lang}'
         # Remove this option if you don't want this button.
         back: '{lang}'
-  arcmenu:
-    enabled: false
   ui:
     # File name in plugins/UltimateShop/ui, without .yml.
     style: classic
