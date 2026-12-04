@@ -125,7 +125,9 @@ public final class ShopStudioDialog implements Listener {
             return;
         }
 
-        boolean quantity = event.getPageId() != null && event.getPageId().endsWith("." + QUANTITY_PAGE);
+        String pageId = event.getPageId();
+        boolean quantity = QUANTITY_PAGE.equals(pageId) || ("studio:" + QUANTITY_PAGE).equals(pageId)
+                || (pageId != null && pageId.endsWith("." + QUANTITY_PAGE));
         Catalog catalog = catalog(player, session, shop);
         List<Product> products = catalog.products();
         int pageCount = pageCount(products.size(), PAGE_SIZE);
@@ -166,7 +168,15 @@ public final class ShopStudioDialog implements Listener {
         values.put("us_valid_selection", Boolean.toString(selected != null));
         if (selected != null) {
             populateSelection(player, selected, values, slots);
-        } else if (!quantity) {
+        } else if (quantity) {
+            values.put("us_name", "Product unavailable");
+            values.put("us_amount", "0");
+            values.put("us_max_amount", "0");
+            values.put("us_amount_label", "Unavailable");
+            putPrice(values, "buy", TradeQuote.NO_OFFER);
+            putPrice(values, "sell", TradeQuote.NO_OFFER);
+            putOffers(values, Offers.NONE);
+        } else {
             values.remove("us_selected");
             values.remove("us_selected_shop");
             values.remove("us_amount");
@@ -181,11 +191,17 @@ public final class ShopStudioDialog implements Listener {
         Offers offers = offers(item);
         ItemStack stack = product.button().getDisplayItem(player, 1).getItemStack();
         slots[PAGE_SIZE] = display(stack);
-        values.put("us_name", label(productName(player, item, stack), 38));
+        String name = productName(player, item, stack);
+        values.put("us_name", label(name.isBlank() ? "Product" : name, 38));
         values.put("us_amount", Integer.toString(amount));
         values.put("us_max_amount", Integer.toString(max));
-        putPrice(values, "buy", offers.buy() ? price(player, item, true, amount) : TradeQuote.EMPTY);
-        putPrice(values, "sell", offers.sell() ? price(player, item, false, amount) : TradeQuote.EMPTY);
+        values.put("us_amount_label", amount + " / " + max);
+        putPrice(values, "buy", offers.buy() ? price(player, item, true, amount) : TradeQuote.NO_OFFER);
+        putPrice(values, "sell", offers.sell() ? price(player, item, false, amount) : TradeQuote.NO_OFFER);
+        putOffers(values, offers);
+    }
+
+    private static void putOffers(Map<String, String> values, Offers offers) {
         values.put("us_can_buy", Boolean.toString(offers.buy()));
         values.put("us_can_sell", Boolean.toString(offers.sell()));
         values.put("us_can_sell_all", Boolean.toString(offers.sellAll()));
@@ -445,8 +461,10 @@ public final class ShopStudioDialog implements Listener {
     }
 
     private static String cleanStatus(String status) {
-        return org.bukkit.ChatColor.stripColor(status.replace('&', '§'))
+        if (status == null) return "";
+        String cleaned = org.bukkit.ChatColor.stripColor(status.replace('&', '§'))
                 .replaceAll("[\\p{Co}\\p{So}\\uFE0F\\u200D]", "").trim();
+        return "-".equals(cleaned) ? "" : cleaned;
     }
 
     private static String productName(Player player, ObjectItem item, ItemStack stack) {
@@ -574,8 +592,8 @@ public final class ShopStudioDialog implements Listener {
     }
 
     private record TradeQuote(String price, String display, String points, boolean hasVault) {
-        private static final TradeQuote EMPTY = new TradeQuote("", "", "", false);
-        private static final TradeQuote UNAVAILABLE = new TradeQuote("-", "-", "", false);
+        private static final TradeQuote NO_OFFER = new TradeQuote("No offer", "No offer", "", false);
+        private static final TradeQuote UNAVAILABLE = new TradeQuote("Unavailable", "Unavailable", "", false);
     }
 
     private record Catalog(List<Product> products, ObjectShop first, int firstIndexOfOpenedShop) {
