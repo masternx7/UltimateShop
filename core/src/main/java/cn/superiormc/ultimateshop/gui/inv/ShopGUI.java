@@ -186,16 +186,15 @@ public class ShopGUI extends InvGUI {
                 shop.getShopMenu());
             return;
         }
+        if (Bukkit.getPluginManager().isPluginEnabled("DialogEngine")
+                && ShopStudioDialog.open(player, shop, shopMenu, bypass, reopen)) {
+            return;
+        }
         if (UltimateShop.useGeyser &&
             shopMenu.isUseGeyser() &&
             CommonUtil.isBedrockPlayer(player)) {
             FormShopGUI formShopGUI = new FormShopGUI(player, shop, shopMenu, bypass);
             formShopGUI.openGUI(reopen);
-            return;
-        }
-        if (Bukkit.getPluginManager().isPluginEnabled("DialogEngine")
-                && !CommonUtil.isBedrockPlayer(player)
-                && ShopStudioDialog.open(player, shop, shopMenu, bypass, reopen)) {
             return;
         }
         if (shopMenu.isUseDialog(player)) {
