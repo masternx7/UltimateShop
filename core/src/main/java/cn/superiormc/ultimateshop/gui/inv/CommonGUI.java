@@ -14,7 +14,9 @@ import cn.superiormc.ultimateshop.objects.menus.ObjectItemSellMenu;
 import cn.superiormc.ultimateshop.objects.menus.ObjectMenu;
 import cn.superiormc.ultimateshop.objects.menus.ObjectSearchMenu;
 import cn.superiormc.ultimateshop.utils.CommonUtil;
+import cn.superiormc.ultimateshop.utils.SchedulerUtil;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
@@ -71,6 +73,10 @@ public class CommonGUI extends InvGUI {
     }
 
     public static void openGUI(Player player, String fileName, boolean bypass, boolean reopen) {
+        if (player.isOnline() && UltimateShop.isFolia && !Bukkit.isOwnedByCurrentRegion(player)) {
+            SchedulerUtil.runSync(player, () -> openGUI(player, fileName, bypass, reopen));
+            return;
+        }
         ObjectMenu commonMenu = ObjectMenu.commonMenus.get(fileName);
         if (commonMenu == null || commonMenu.menuConfigs == null) {
             LanguageManager.languageManager.sendStringText(player,

@@ -25,6 +25,7 @@ import cn.superiormc.ultimateshop.objects.menus.MenuSender;
 import cn.superiormc.ultimateshop.objects.menus.ObjectMenu;
 import cn.superiormc.ultimateshop.objects.menus.ObjectShopMenu;
 import cn.superiormc.ultimateshop.utils.MathUtil;
+import cn.superiormc.ultimateshop.utils.SchedulerUtil;
 import cn.superiormc.ultimateshop.utils.TextUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
@@ -94,6 +95,11 @@ public final class ShopStudioDialog implements Listener {
         if (!dialogs.canOpen(player, DIALOG_ID) || !dialogs.hasPage(DIALOG_ID, QUANTITY_PAGE)
                 || !allowed(player, shop, bypass) || CacheManager.cacheManager.getObjectCache(player) == null) {
             return false;
+        }
+        if (player.isOnline() && UltimateShop.isFolia && !Bukkit.isOwnedByCurrentRegion(player)) {
+            // Inventory and dialog operations must run on the player's own region on Folia.
+            SchedulerUtil.runSync(player, () -> openShop(player, shop, menu, bypass, reopen));
+            return true;
         }
         UUID playerId = player.getUniqueId();
         Session session = new Session(shop.getShopName(), bypass);

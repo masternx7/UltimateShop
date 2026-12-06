@@ -19,6 +19,7 @@ import cn.superiormc.ultimateshop.objects.menus.MenuSender;
 import cn.superiormc.ultimateshop.objects.menus.ObjectMenu;
 import cn.superiormc.ultimateshop.objects.menus.ObjectShopMenu;
 import cn.superiormc.ultimateshop.utils.CommonUtil;
+import cn.superiormc.ultimateshop.utils.SchedulerUtil;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -166,6 +167,10 @@ public class ShopGUI extends InvGUI {
 
     public static void openGUI(Player player, ObjectShop shop, boolean bypass, boolean reopen) {
         if (shop == null) {
+            return;
+        }
+        if (player.isOnline() && UltimateShop.isFolia && !Bukkit.isOwnedByCurrentRegion(player)) {
+            SchedulerUtil.runSync(player, () -> openGUI(player, shop, bypass, reopen));
             return;
         }
 
