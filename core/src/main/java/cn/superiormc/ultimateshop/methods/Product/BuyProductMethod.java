@@ -179,6 +179,9 @@ public class BuyProductMethod {
                                 tempVal5.getMode(),
                                 !ConfigManager.configManager.getBoolean("placeholder.status.can-used-everywhere")));
             }
+            if (!notCost) {
+                ConfigManager.configManager.runTransactionActions("buy-not-enough", player, item, playerUseTimes, multi);
+            }
             return ProductTradeStatus.NOT_ENOUGH;
         }
         // single thing condition not meet
@@ -253,6 +256,7 @@ public class BuyProductMethod {
                         !ConfigManager.configManager.getBoolean("placeholder.status.can-used-everywhere")));
         ItemFinishTransactionEvent event = new ItemFinishTransactionEvent(true, player, multi, item);
         Bukkit.getServer().getPluginManager().callEvent(event);
+        ConfigManager.configManager.runTransactionActions("success", player, item, playerUseTimes, multi);
         return new ProductTradeStatus(ProductTradeStatus.Status.DONE, takeResult, giveResult, multi);
     }
 }

@@ -99,7 +99,16 @@ public class SellProductMethod {
                                                int multi,
                                                double multiplier) {
         return startSell(storage, item, player, forceDisplayMessage, notCost, ableMaxSell,
-                sellAll, ignoreSellMultiplier, false, multi, multiplier);
+                sellAll, ignoreSellMultiplier, false, false, multi, multiplier);
+    }
+
+    public static ProductTradeStatus startBulkSell(ItemStorage storage,
+                                                   ObjectItem item,
+                                                   Player player,
+                                                   boolean sellAll,
+                                                   double multiplier) {
+        return startSell(storage, item, player, false, false, true,
+                sellAll, false, false, true, 1, multiplier);
     }
 
     public static ProductTradeStatus startPriceModifierSell(ItemStorage storage,
@@ -111,7 +120,7 @@ public class SellProductMethod {
                                                             int multi,
                                                             double multiplier) {
         return startSell(storage, item, player, forceDisplayMessage, false, ableMaxSell,
-                sellAll, false, true, multi, multiplier);
+                sellAll, false, true, false, multi, multiplier);
     }
 
     private static ProductTradeStatus startSell(ItemStorage storage,
@@ -123,6 +132,7 @@ public class SellProductMethod {
                                                 boolean sellAll,
                                                 boolean ignoreSellMultiplier,
                                                 boolean allowPriceModifier,
+                                                boolean bulkSale,
                                                 int multi,
                                                 double multiplier) {
         if (item == null) {
@@ -267,6 +277,9 @@ public class SellProductMethod {
                         "amount",
                         String.valueOf(multi * item.getDisplayItemObject().getAmountPlaceholder(player)));
             }
+            if (!notCost && !bulkSale) {
+                ConfigManager.configManager.runTransactionActions("sell-not-enough", player, item, playerUseTimes, multi);
+            }
             return ProductTradeStatus.NOT_ENOUGH;
         }
         // single thing condition not meet
@@ -345,6 +358,9 @@ public class SellProductMethod {
                         !ConfigManager.configManager.getBoolean("placeholder.status.can-used-everywhere")));
         ItemFinishTransactionEvent event = new ItemFinishTransactionEvent(false, player, multi, item);
         Bukkit.getServer().getPluginManager().callEvent(event);
+        if (!bulkSale) {
+            ConfigManager.configManager.runTransactionActions("success", player, item, playerUseTimes, multi);
+        }
         return new ProductTradeStatus(ProductTradeStatus.Status.DONE, takeResult, giveResult, multi);
     }
 

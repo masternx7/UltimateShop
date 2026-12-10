@@ -5,9 +5,11 @@ import cn.superiormc.ultimateshop.UltimateShop;
 import cn.superiormc.ultimateshop.objects.ObjectSellStick;
 import cn.superiormc.ultimateshop.objects.ObjectSharedUseTimes;
 import cn.superiormc.ultimateshop.objects.ObjectShop;
+import cn.superiormc.ultimateshop.objects.ObjectThingRun;
 import cn.superiormc.ultimateshop.objects.buttons.AbstractButton;
 import cn.superiormc.ultimateshop.objects.buttons.ObjectCopyItem;
 import cn.superiormc.ultimateshop.objects.buttons.ObjectItem;
+import cn.superiormc.ultimateshop.objects.items.ObjectAction;
 import cn.superiormc.ultimateshop.objects.items.prices.ObjectSharedPrice;
 import cn.superiormc.ultimateshop.objects.items.subobjects.ObjectConditionalPlaceholder;
 import cn.superiormc.ultimateshop.objects.items.subobjects.ObjectCustomPlaceholder;
@@ -61,6 +63,8 @@ public class ConfigManager extends AbstractManager {
 
     public FileConfiguration config;
 
+    private final Map<String, ObjectAction> transactionActions = new HashMap<>();
+
     public Map<String, ObjectShop> shopConfigs = new HashMap<>();
 
     public Map<String, ObjectRandomPlaceholder> randomPlaceholders = new HashMap<>();
@@ -85,6 +89,9 @@ public class ConfigManager extends AbstractManager {
         UltimateShop.instance.saveDefaultConfig();
         this.config = UltimateShop.instance.getConfig();
         configManager = this;
+        for (String outcome : List.of("success", "buy-not-enough", "sell-not-enough")) {
+            transactionActions.put(outcome, new ObjectAction(config.getConfigurationSection("transaction-actions." + outcome)));
+        }
         initGlyphRules();
         initUIStyles();
         if (!UltimateShop.freeVersion) {
@@ -104,6 +111,18 @@ public class ConfigManager extends AbstractManager {
             }
         }
         MathUtil.init();
+    }
+
+    public void runTransactionActions(String outcome, Player player, ObjectItem item, int times, int multi) {
+        ObjectAction action = transactionActions.get(outcome);
+        if (action == null || action.isEmpty() || player.hasMetadata("NPC")
+                || player.getUniqueId().toString().startsWith("00000000")) {
+            return;
+        }
+        int amount = multi * item.getDisplayItemObject().getAmountPlaceholder(player);
+        ObjectThingRun run = new ObjectThingRun(player, times, multi, amount);
+        action.runAllOnceActions(run);
+        action.runAllEveryActions(run);
     }
 
     private void initGlyphRules() {

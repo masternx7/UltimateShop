@@ -100,15 +100,10 @@ public class SellStickListener implements Listener {
                         if (ConfigManager.configManager.getStringList(event.getPlayer(), "sell.sell-all.ignore-items").contains(shop + ";;" + products.getProduct())) {
                             continue;
                         }
-                        ProductTradeStatus status = SellProductMethod.startSell(ItemStorage.of(inventory),
+                        ProductTradeStatus status = SellProductMethod.startBulkSell(ItemStorage.of(inventory),
                                 products,
                                 event.getPlayer(),
-                                false,
-                                false,
-                                true,
                                 hasActionExecuted,
-                                false,
-                                1,
                                 sellStick.getMultiplier());
                         if (status.getStatus() == ProductTradeStatus.Status.DONE && status.getGiveResult() != null) {
                             result.putAll(status.getGiveResult().getResultMap());

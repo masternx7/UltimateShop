@@ -63,15 +63,10 @@ public class SellAllGUI extends InvGUI {
                 if (ConfigManager.configManager.getStringList(player, "sell.sell-all.ignore-items").contains(shop + ";;" + products.getProduct())) {
                     continue;
                 }
-                ProductTradeStatus status = SellProductMethod.startSell(ItemStorage.of(inv),
+                ProductTradeStatus status = SellProductMethod.startBulkSell(ItemStorage.of(inv),
                         products,
                         player,
-                        false,
-                        false,
-                        true,
                         hasActionExecuted,
-                        false,
-                        1,
                         1);
                 if (status.getStatus() == ProductTradeStatus.Status.DONE && status.getGiveResult() != null) {
                     result.putAll(status.getGiveResult().getResultMap());

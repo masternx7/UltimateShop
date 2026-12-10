@@ -571,16 +571,11 @@ public class ShopHelper {
                             .getProductListNotHidden(player)) {
 
                 ProductTradeStatus status =
-                        SellProductMethod.startSell(
+                        SellProductMethod.startBulkSell(
                                 storage,
                                 products,
                                 player,
-                                false,
-                                false,
-                                true,
                                 hasActionExecuted,
-                                false,
-                                1,
                                 multiplier
                         );
 

@@ -28,6 +28,32 @@ hook-item-method: 'DEFAULT'
 # If set to false, we will not force display fail message and you can also use hide-message option in shop configs to hide the fail messages.
 force-display-fail-message: false
 
+# Global actions run once per actual trade. Sell All, sell sticks, and sell chests are skipped.
+# The failure actions apply only when the player cannot provide the price or items.
+# Uncomment this example to use ftoast and xsound. {player} is the player's name.
+# transaction-actions:
+#   success:
+#     toast:
+#       type: console_command
+#       command: 'ftoast {player} goal sugar:1100 %img_achievement_success% ทำรายการสำเร็จ!'
+#     sound:
+#       type: console_command
+#       command: 'skript:xsound fluffyworld:xs.click {player}'
+#   buy-not-enough:
+#     toast:
+#       type: console_command
+#       command: 'ftoast {player} goal sugar:1100 %img_achievement_error% &fคุณมียอดเงินไม่เพียงพอ!'
+#     sound:
+#       type: console_command
+#       command: 'skript:xsound fluffyworld:xs.sound-2 {player}'
+#   sell-not-enough:
+#     toast:
+#       type: console_command
+#       command: 'ftoast {player} goal sugar:1100 %img_achievement_error% &fคุณมีไอเทมไม่เพียงพอ!'
+#     sound:
+#       type: console_command
+#       command: 'skript:xsound fluffyworld:xs.sound-2 {player}'
+
 cache:
   # If you are facing multi servers sync issue, try greater this value.
   load-delay: 7
