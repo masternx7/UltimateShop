@@ -1,5 +1,6 @@
 package cn.superiormc.ultimateshop.managers;
 
+import cn.superiormc.ultimateshop.UltimateShop;
 import cn.superiormc.ultimateshop.editor.EditorLang;
 import cn.superiormc.ultimateshop.editor.EditorManager;
 import cn.superiormc.ultimateshop.gui.AbstractGUI;
@@ -205,7 +206,13 @@ public class MenuStatusManager extends AbstractManager {
 
     @Override
     public void onPluginReload() {
-        Bukkit.getOnlinePlayers().forEach(this::clearForReload);
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (UltimateShop.isFolia && !Bukkit.isOwnedByCurrentRegion(player)) {
+                SchedulerUtil.runSync(player, () -> clearForReload(player));
+            } else {
+                clearForReload(player);
+            }
+        }
     }
 
     @Override
